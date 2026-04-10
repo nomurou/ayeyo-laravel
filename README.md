@@ -1,3 +1,61 @@
+■ 概要
+
+食事の栄養素をシンプルに記録・確認できるWebアプリ「AYEYO」のLaravel版です。
+一度Next.js（TypeScript）で実装したアプリをベースに、バックエンドの理解を深める目的で再実装しています。
+
+⸻
+
+■ 開発背景
+
+個人開発としてNext.jsでフルスタック実装を行った中で、
+バックエンドの責務や処理の流れをより深く理解したいと考え、Laravelでの再構築を始めました。
+
+特に現職でPHPに触れる機会がある一方で、
+	•	フレームワークとしての構造理解
+	•	認証やデータ処理の責務分離
+	•	Webアプリの基本的な設計
+
+を体系的に理解したいと考えたことがきっかけです。
+より「処理の流れが見えやすい構成」で基礎力を強化したいという意図もあります。
+
+⸻
+
+■ 技術構成
+
+バックエンド
+	•	Laravel（PHP）
+	•	Eloquent ORM
+	•	Artisan（開発支援ツール）
+
+データベース
+	•	Supabase（PostgreSQL）
+	•	既存のNext.js版と同一DBを利用
+
+⸻
+
+■ 現在の進捗
+	•	Laravel環境構築
+	•	Supabase（PostgreSQL）との接続
+	•	基本的なルーティング確認
+
+⸻
+
+■ 実装予定
+	•	食材検索API（/api/foods）
+	•	食事ログ取得API（daily_logs / daily_log_items）
+	•	食材登録・削除処理
+	•	認証機能の再実装（sessionsテーブルベース）
+
+⸻
+
+
+
+
+
+
+
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
