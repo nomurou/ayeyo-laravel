@@ -13,4 +13,9 @@ class Food extends Model
     protected $fillable = [
         'name_ja',
     ];
+
+    public function dailyLogItems()
+    {
+        return $this->hasMany(DailyLogItem::class, 'food_id');
+    }
 }

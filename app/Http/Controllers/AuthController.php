@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\DailyLog;
+use App\Support\FoodNutritionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -97,8 +99,33 @@ class AuthController extends Controller
             return redirect('/login');
         }
 
+        $today = now()->toDateString();
+        $nutritionService = new FoodNutritionService();
+
+        $dailyLog = DailyLog::with(['items.food'])
+            ->where('user_id', Auth::id())
+            ->whereDate('log_date', $today)
+            ->first();
+
+        $todayItems = collect();
+
+        if ($dailyLog) {
+            $todayItems = $dailyLog->items->map(function ($item) use ($nutritionService) {
+                $food = $item->food;
+
+                return [
+                    'item_id' => $item->id,
+                    'name_ja' => $food?->name_ja ?? '食材名不明',
+                    'energy_kcal' => $food ? $nutritionService->summary($food)['energy_kcal'] : null,
+                    'badges' => $food ? $nutritionService->badges($food) : [],
+                ];
+            });
+        }
+
         return view('home', [
             'user' => Auth::user(),
+            'today' => $today,
+            'todayItems' => $todayItems,
         ]);
     }
 
