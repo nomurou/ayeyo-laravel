@@ -23,4 +23,9 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function dailyLogs()
+    {
+        return $this->hasMany(DailyLog::class, 'user_id');
+    }
 }
